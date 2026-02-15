@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Be My Valentine</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Floating hearts background */
+    .heart-bg {
+        position: absolute;
+        font-size: 20px;
+        opacity: 0.3;
+        animation: float 10s infinite ease-in-out;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    .card {
+        text-align: center;
+        padding: 50px 40px;
+        background: white;
+        border-radius: 30px;
+        width: 420px;
+        box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+        position: relative;
+        z-index: 10;
+        animation: slideIn 0.6s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .emoji {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 36px;
+        color: #ff1744;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(255, 23, 68, 0.2);
+    }
+
+    p {
+        font-size: 22px;
+        color: #c2185b;
+        margin-bottom: 35px;
+        font-weight: 500;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .yes {
+        background: linear-gradient(135deg, #ff1744 0%, #f50057 100%);
+        color: white;
+        transform: scale(1);
+    }
+
+    .yes:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 25px rgba(255, 23, 68, 0.4);
+    }
+
+    .no {
+        background: white;
+        color: #ff1744;
+        border: 3px solid #ff1744;
+        position: relative;
+    }
+
+    .no:hover {
+        background: #fff5f7;
+    }
+
+    #reply {
+        margin-top: 30px;
+        font-size: 26px;
+        font-weight: 700;
+        color: #ff1744;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    #reply.show {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* Celebration hearts */
+    .celebration-heart {
+        position: fixed;
+        font-size: 30px;
+        animation: celebrate 3s ease-out forwards;
+        pointer-events: none;
+        z-index: 1000;
+    }
+
+    @keyframes celebrate {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(0);
+        }
+        50% {
+            opacity: 1;
+            transform: translateY(-200px) scale(1.5) rotate(360deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-400px) scale(0.5) rotate(720deg);
+        }
+    }
+
+    /* Pulsing effect on card when "No" is pressed */
+    .card.shake {
+        animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .subtitle {
+        font-size: 14px;
+        color: #e91e63;
+        margin-top: 20px;
+        font-style: italic;
+        opacity: 0.7;
+    }
+
+    /* Rose Animation */
+    .rose-container {
+        position: fixed;
+        bottom: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 100px;
+        z-index: 5;
+        transition: all 2s ease-out;
+        filter: drop-shadow(0 5px 15px rgba(255, 23, 68, 0.3));
+    }
+
+    .rose-container.grow {
+        bottom: 50%;
+        transform: translateX(-50%) translateY(50%) scale(1.5) rotate(20deg);
+    }
+
+    /* Falling Rose Petals */
+    .petal {
+        position: fixed;
+        font-size: 20px;
+        opacity: 0.8;
+        animation: fall linear forwards;
+        pointer-events: none;
+        z-index: 100;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-100px) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Sparkles */
+    .sparkle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 1000;
+        animation: sparkle-anim 1.5s ease-out forwards;
+        box-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+    }
+
+    @keyframes sparkle-anim {
+        0% {
+            opacity: 1;
+            transform: scale(0);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.5);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+
+    /* Love Letter Animation */
+    .love-letter {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 60px;
+        animation: letter-float 4s ease-in-out forwards;
+        z-index: 1000;
+        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes letter-float {
+        0% {
+            top: -100px;
+            transform: translateX(-50%) rotate(-20deg);
+        }
+        50% {
+            top: 20%;
+            transform: translateX(-50%) rotate(5deg);
+        }
+        100% {
+            top: 50%;
+            transform: translateX(-50%) translateY(-50%) rotate(0deg) scale(2);
+            opacity: 0;
+        }
+    }
+
+    /* Secret message */
+    .secret-message {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #fff 0%, #ffe0f0 100%);
+        padding: 40px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(255, 105, 180, 0.5);
+        font-size: 20px;
+        color: #ff1744;
+        font-weight: 600;
+        text-align: center;
+        z-index: 2000;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s ease;
+    }
+
+    .secret-message.show {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .secret-message button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #ff1744 0%, #f50057 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* Yes button growing effect */
+    .yes.growing {
+        animation: grow-pulse 0.5s ease-in-out infinite;
+    }
+
+    @keyframes grow-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    /* Romantic quote */
+    .quote {
+        font-size: 13px;
+        color: #d81b60;
+        margin-top: 15px;
+        font-style: italic;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .quote.show {
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background floating hearts -->
+<div class="heart-bg" style="top: 10%; left: 10%;">💖</div>
+<div class="heart-bg" style="top: 20%; right: 15%; animation-delay: 2s;">💕</div>
+<div class="heart-bg" style="bottom: 15%; left: 20%; animation-delay: 4s;">💗</div>
+<div class="heart-bg" style="bottom: 25%; right: 10%; animation-delay: 6s;">💝</div>
+<div class="heart-bg" style="top: 50%; left: 5%; animation-delay: 1s;">❤️</div>
+<div class="heart-bg" style="top: 60%; right: 5%; animation-delay: 3s;">💓</div>
+
+<!-- Animated Rose -->
+<div class="rose-container" id="rose">🌹</div>
+
+<div class="card" id="card">
+    <div class="emoji">💌</div>
+    <h1>Rijoan</h1>
+    <p>Will you be my Valentine? 🌹</p>
+
+    <div class="button-container">
+        <button class="yes" id="yesBtn" onclick="accept()">Yes! 💕</button>
+        <button class="no" id="noBtn">No 💔</button>
+    </div>
+
+    <div id="reply">Yes, I will! ❤️✨</div>
+    <div class="quote" id="quote">"Love is composed of a single soul inhabiting two bodies."</div>
+    <div class="subtitle">Hint: The "No" button is very shy! 😊</div>
+</div>
+
+<!-- Secret Message Modal -->
+<div class="secret-message" id="secretMessage">
+    <div style="font-size: 60px; margin-bottom: 15px;">💝</div>
+    <div style="font-family: 'Pacifico', cursive; font-size: 24px; margin-bottom: 10px;">
+        You make my heart bloom! 🌹
+    </div>
+    <p style="font-size: 16px; margin: 15px 0;">
+        Every moment with you is like a beautiful rose garden.<br>
+        Thank you for being my Valentine! 💕
+    </p>
+    <button onclick="closeMessage()">Close 💖</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const rose = document.getElementById("rose");
+    let noBtnSize = 1;
+    let noClickCount = 0;
+
+    // Start falling petals on page load
+    setInterval(createFallingPetal, 3000);
+
+    // Create falling rose petals
+    function createFallingPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = '🌸';
+        petal.style.left = (Math.random() * window.innerWidth) + 'px';
+        petal.style.top = '-50px';
+        petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        document.body.appendChild(petal);
+        
+        setTimeout(() => {
+            petal.remove();
+        }, 8000);
+    }
+
+    // Create sparkles
+    function createSparkle(x, y) {
+        for (let i = 0; i < 8; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            const angle = (Math.PI * 2 * i) / 8;
+            const distance = 50;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            sparkle.style.setProperty('--tx', tx + 'px');
+            sparkle.style.setProperty('--ty', ty + 'px');
+            sparkle.style.animation = `sparkle-anim 1s ease-out forwards`;
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+    }
+
+    // Make "No" button run away from cursor
+    noBtn.addEventListener("mouseover", () => {
+        const cardRect = card.getBoundingClientRect();
+        const maxX = window.innerWidth - cardRect.width - 100;
+        const maxY = window.innerHeight - cardRect.height - 100;
+        
+        const x = Math.random() * maxX + 50;
+        const y = Math.random() * maxY + 50;
+        
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.transition = "all 0.3s ease";
+        
+        // Shake the card
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 500);
+        
+        // Shrink "No" button gradually
+        noBtnSize = Math.max(noBtnSize - 0.1, 0.3);
+        noBtn.style.transform = `scale(${noBtnSize})`;
+        
+        // Make "Yes" button grow and pulse
+        noClickCount++;
+        if (noClickCount > 3) {
+            yesBtn.classList.add('growing');
+        }
+        
+        // Drop petals when hovering No
+        createFallingPetal();
+    });
+
+    // Click on No button creates love letter
+    noBtn.addEventListener("click", () => {
+        const letter = document.createElement('div');
+        letter.className = 'love-letter';
+        letter.textContent = '💌';
+        document.body.appendChild(letter);
+        
+        setTimeout(() => letter.remove(), 4000);
+    });
+
+    // Accept function with celebration
+    function accept() {
+        const reply = document.getElementById("reply");
+        const quote = document.getElementById("quote");
+        
+        reply.classList.add('show');
+        
+        // Show romantic quote
+        setTimeout(() => {
+            quote.classList.add('show');
+        }, 500);
+        
+        // Hide buttons
+        document.querySelector('.button-container').style.display = 'none';
+        document.querySelector('.subtitle').style.display = 'none';
+        
+        // Change emoji to celebration
+        document.querySelector('.emoji').textContent = '💖';
+        document.querySelector('.emoji').style.animation = 'bounce 0.5s infinite';
+        
+        // Grow the rose
+        rose.classList.add('grow');
+        
+        // Create celebration hearts
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                createCelebrationHeart();
+            }, i * 100);
+        }
+        
+        // Create massive petal fall
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFallingPetal, i * 200);
+        }
+        
+        // Create sparkles at card center
+        setTimeout(() => {
+            const cardRect = card.getBoundingClientRect();
+            const centerX = cardRect.left + cardRect.width / 2;
+            const centerY = cardRect.top + cardRect.height / 2;
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createSparkle(centerX, centerY), i * 200);
+            }
+        }, 500);
+        
+        // Change card background
+        card.style.background = 'linear-gradient(135deg, #fff5f7 0%, #ffe0f0 100%)';
+        
+        // Show secret message after 3 seconds
+        setTimeout(() => {
+            document.getElementById('secretMessage').classList.add('show');
+        }, 3000);
+    }
+
+    function createCelebrationHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'celebration-heart';
+        heart.textContent = ['❤️', '💕', '💖', '💗', '💝', '💓'][Math.floor(Math.random() * 6)];
+        heart.style.left = (Math.random() * window.innerWidth) + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+
+    function closeMessage() {
+        document.getElementById('secretMessage').classList.remove('show');
+        
+        // Create final sparkle burst
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => createSparkle(centerX, centerY), i * 100);
+        }
+    }
+
+    // Create some random floating hearts on load
+    for (let i = 0; i < 3; i++) {
+        setTimeout(() => createCelebrationHeart(), i * 1000);
+    }
+
+    // Hover effect on card
+    card.addEventListener('mouseenter', () => {
+        const rect = card.getBoundingClientRect();
+        createSparkle(rect.left + 20, rect.top + 20);
+        createSparkle(rect.right - 20, rect.top + 20);
+    });
+</script>
+
+</body>
+</html>
